@@ -200,12 +200,12 @@ APPLICATION :
         'CommonGeomLib'
         'GEOM'
         'SMESH'
-        'NETGENPLUGIN'
-        'BLSURFPLUGIN'
-        'GHS3DPLUGIN'
-        'HYBRIDPLUGIN'
-        'HexoticPLUGIN'
-        'GMSHPLUGIN'
+        'NETGENPLUGIN' : {tag : 'ninja_migration'}
+        'BLSURFPLUGIN' : {tag : 'ninja_migration'}
+        'GHS3DPLUGIN' : {tag : 'ninja_migration'}
+        'HYBRIDPLUGIN' : {tag : 'ninja_migration'}
+        'HexoticPLUGIN' : {tag : 'ninja_migration'}
+        'GMSHPLUGIN' : {tag : 'ninja_migration'}
         'HEXABLOCK'
         'HEXABLOCKPLUGIN'
         'HOMARD'
