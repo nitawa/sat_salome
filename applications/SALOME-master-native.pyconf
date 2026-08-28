@@ -108,6 +108,7 @@ APPLICATION :
         netgen : '5.3.1_with_CAS_7.8'
         netcdf : '4.9.2'
         netCDF4: 'native' #FIXME
+        ninja : 'native'
         nlopt : 'native'
         nose: 'native'
         nose_py3: '1.6.9'
@@ -234,8 +235,8 @@ APPLICATION :
         'SALOMEBOOTSTRAP'
         'SOLVERLAB'
         'TopIIVolMesh'
-        #'TESTBASE'
-        'CEATESTBASE'
+        'TESTBASE'
+        #'CEATESTBASE'
     }
     profile :
     {
