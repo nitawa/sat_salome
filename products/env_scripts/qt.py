@@ -8,7 +8,11 @@ def set_env(env, prereq_dir, version):
     env.set('QTDIR', prereq_dir)
     
     version_table = version.split('.') 
-    if version_table[0] == '5':
+    if version_table[0] == '6':
+        env.set('QT6_ROOT_DIR', prereq_dir)
+        env.prepend('QT_PLUGIN_PATH', os.path.join(prereq_dir, 'plugins'))
+        env.prepend('QT_QPA_PLATFORM_PLUGIN_PATH', os.path.join(prereq_dir, 'plugins'))
+    elif version_table[0] == '5':
         env.set('QT5_ROOT_DIR', prereq_dir)
         env.prepend('QT_PLUGIN_PATH', os.path.join(prereq_dir, 'plugins'))
         env.prepend('QT_QPA_PLATFORM_PLUGIN_PATH', os.path.join(prereq_dir, 'plugins'))

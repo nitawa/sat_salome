@@ -84,6 +84,15 @@ version_6_1_6_win :
     }
 }
 
+version_6_3_1_qt6 :
+{
+    compil_script :  "qwt-6.3.1-qt6.sh"
+    archive_info:
+    {
+        archive_name : "qwt-6.3.1.tar.gz"
+    }
+}
+
 version_5_2_1 :
 {
     archive_info:

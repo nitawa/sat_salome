@@ -25,6 +25,12 @@ default_win:
    check_install : []
 }
 
+version_6_11_2 :
+{
+  compil_script : "qt-6.11.2" + $VARS.scriptExtension
+  check_install : ["lib/libQt6DBus.so"]
+}
+
 version_5_15_17 :
 {
   compil_script : "qt-5.15.17" + $VARS.scriptExtension

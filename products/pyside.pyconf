@@ -8,8 +8,8 @@ default :
     {
         rpm : []
         rpm_dev : []
-        apt : ['libshiboken2', 'libshiboken2-py3', 'libpyside2-py3']
-        apt_dev : ['libpyside2-dev', 'libshiboken2-dev']
+        apt : ['python3-pyside6.qtcore', 'python3-pyside6.qtgui', 'python3-pyside6.qtwidgets']
+        apt_dev : ['pyside6-tools', 'shiboken6', 'libpyside6-dev', 'libshiboken6-dev']
     }
     environ :
     {
