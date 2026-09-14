@@ -38,6 +38,12 @@ default_win:
     }
 }
 
+version_6_11_2 :
+{
+    compil_script: "pyside-6.11.sh"
+    archive_info : {archive_name : "pyside-setup-6.11.2.tar.gz"}
+}
+
 version_v5_15_17 :
 {
     compil_script: "pyside-5.15.sh"

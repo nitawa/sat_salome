@@ -4,13 +4,32 @@ echo "##########################################################################
 echo "PySide" $VERSION
 echo "##########################################################################"
 
+echo "VERSION          = $VERSION"
+echo "SAT_qt_IS_NATIVE = $SAT_qt_IS_NATIVE"
+echo "DIST_NAME        = $DIST_NAME"
+echo "DIST_VERSION     = $DIST_VERSION"
+echo "PYTHONBIN        = $PYTHONBIN"
+echo "PYTHON_VERSION   = $PYTHON_VERSION"
+echo "SOURCE_DIR       = $SOURCE_DIR"
+echo "BUILD_DIR        = $BUILD_DIR"
+echo "PRODUCT_INSTALL  = $PRODUCT_INSTALL"
+echo "NUM_PROC         = $(nproc)"
+echo "qmake            = $(which qmake6)"
+echo "qtpaths          = $(which qtpaths6)"
+
+echo "=========================================================================="
+#exit 1
+
+echo "*** copying sources"
 rm -rf $BUILD_DIR
 mkdir $BUILD_DIR
 cd $BUILD_DIR
 cp -r $SOURCE_DIR/* $BUILD_DIR
 
+echo "*** installing pyside"
 LINUX_DISTRIBUTION="$DIST_NAME$DIST_VERSION"
-$PYTHONBIN setup.py install --prefix=${PRODUCT_INSTALL}  --parallel=$(nproc) --build-tests --skip-docs --qmake=$(which qmake-qt6)
+#$PYTHONBIN setup.py install --prefix=${PRODUCT_INSTALL}  --parallel=$(nproc) --build-tests --skip-docs --qtpaths=$(which qtpaths6)
+$PYTHONBIN setup.py install --prefix=${PRODUCT_INSTALL}  --parallel=$(nproc) --skip-docs --qtpaths=$(which qtpaths6)
 if [ $? -ne 0 ]; then
     echo "ERROR on build"
     exit 1

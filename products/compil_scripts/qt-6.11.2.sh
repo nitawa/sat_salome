@@ -71,22 +71,22 @@ fi
 
 # make clean pour nettoyer les sources
 echo
-echo "*** ninja clean"
-ninja clean
+echo "*** cmake --build . --target clean"
+cmake --build . --target clean
 if [ $? -ne 0 ]; then
-    echo "ERROR on ninja clean"
+    echo "ERROR on make clean"
     exit 5
 fi
 
-# if [ "${SINGULARITY_NAME}" != "" ]; then
-#     for f in $(ls ${PRODUCT_INSTALL}/lib/libQt5Core.so*); do
-#         test -L $f
-#         if [ $? -ne 0 ]; then
-#             echo "INFO: stripping $f"
-#             strip --remove-section=.note.ABI-tag ${f}
-#         fi
-#     done
-# fi
+if [ "${SINGULARITY_NAME}" != "" ]; then
+    for f in $(ls ${PRODUCT_INSTALL}/lib/libQt6Core.so*); do
+        test -L $f
+        if [ $? -ne 0 ]; then
+            echo "INFO: stripping $f"
+            strip --remove-section=.note.ABI-tag ${f}
+        fi
+    done
+fi
 
 echo
 echo "########## END"
