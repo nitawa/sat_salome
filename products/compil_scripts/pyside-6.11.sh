@@ -61,7 +61,7 @@ if [ "${SAT_qt_IS_NATIVE}" == "1" ]; then
     fi
 fi
 
-cp ${PRODUCT_INSTALL}/lib/python${PYTHON_VERSION}/site-packages/PySide6/examples/utils/pyside6_config.py ${PRODUCT_INSTALL}/bin/pyside6_config.py
+cp ${BUILD_DIR}/examples/utils/pyside_config.py ${PRODUCT_INSTALL}/bin/pyside6_config.py
 if [ $? -ne 0 ]; then
     echo "FATAL: could not copy pyside6_config.py"
     exit 1

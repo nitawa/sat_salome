@@ -1,0 +1,17 @@
+--- pyside-setup-6.11.2-ref/build_scripts/build_info_collector.py
++++ pyside-setup-6.11.2-dev/build_scripts/build_info_collector.py
+@@ -301,8 +301,12 @@
+             # Setuptools doesn't have an equivalent of a get_python_lib with a
+             # prefix, so we build the path manually:
+             #     self.site_packages_dir = sconfig.get_python_lib(1, 0, prefix=install_dir)
+-            _base = sysconfig.get_paths()["data"]
+-            _purelib = sysconfig.get_paths()["purelib"]
++            # Use the posix_prefix scheme to match ShibokenHelpers.cmake's
++            # shiboken_internal_set_python_site_packages(), which always resolves
++            # to .../site-packages even on Debian/Ubuntu where the default
++            # scheme would otherwise resolve to .../dist-packages.
++            _base = sysconfig.get_paths(scheme='posix_prefix')["data"]
++            _purelib = sysconfig.get_paths(scheme='posix_prefix')["purelib"]
+             assert _base in _purelib
+             self.site_packages_dir = f"{install_dir}{_purelib.replace(_base, '')}"
+ 
