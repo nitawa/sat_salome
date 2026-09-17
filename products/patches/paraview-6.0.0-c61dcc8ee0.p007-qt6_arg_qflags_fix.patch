@@ -1,0 +1,75 @@
+diff -Naur ParaView/Qt/Core/pqFlatTreeViewEventTranslator.cxx ParaView.dev/Qt/Core/pqFlatTreeViewEventTranslator.cxx
+--- ParaView/Qt/Core/pqFlatTreeViewEventTranslator.cxx	2026-09-17 12:59:40.031683151 +0100
++++ ParaView.dev/Qt/Core/pqFlatTreeViewEventTranslator.cxx	2026-09-17 12:59:24.065636214 +0100
+@@ -73,8 +73,8 @@
+ 
+       QString info = QString("%1,%2,%3,%4,%5,%6")
+                        .arg(mouseEvent->button())
+-                       .arg(mouseEvent->buttons())
+-                       .arg(mouseEvent->modifiers())
++                       .arg(static_cast<int>(mouseEvent->buttons()))
++                       .arg(static_cast<int>(mouseEvent->modifiers()))
+                        .arg(relPt.x())
+                        .arg(relPt.y())
+                        .arg(idxStr);
+diff -Naur ParaView/Qt/Core/pqQVTKWidgetEventTranslator.cxx ParaView.dev/Qt/Core/pqQVTKWidgetEventTranslator.cxx
+--- ParaView/Qt/Core/pqQVTKWidgetEventTranslator.cxx	2026-09-17 12:59:40.031752477 +0100
++++ ParaView.dev/Qt/Core/pqQVTKWidgetEventTranslator.cxx	2026-09-17 12:59:24.070596057 +0100
+@@ -90,8 +90,8 @@
+               .arg(normalized_x)
+               .arg(normalized_y)
+               .arg(mouseEvent->button())
+-              .arg(mouseEvent->buttons())
+-              .arg(mouseEvent->modifiers()));
++              .arg(static_cast<int>(mouseEvent->buttons()))
++              .arg(static_cast<int>(mouseEvent->modifiers())));
+         }
+         return true;
+         break;
+@@ -118,15 +118,15 @@
+               .arg(normalized_x)
+               .arg(normalized_y)
+               .arg(mouseEvent->button())
+-              .arg(mouseEvent->buttons())
+-              .arg(mouseEvent->modifiers()));
++              .arg(static_cast<int>(mouseEvent->buttons()))
++              .arg(static_cast<int>(mouseEvent->modifiers())));
+           Q_EMIT recordEvent(widget, "mouseRelease",
+             QString("(%1,%2,%3,%4,%5)")
+               .arg(normalized_x)
+               .arg(normalized_y)
+               .arg(mouseEvent->button())
+-              .arg(mouseEvent->buttons())
+-              .arg(mouseEvent->modifiers()));
++              .arg(static_cast<int>(mouseEvent->buttons()))
++              .arg(static_cast<int>(mouseEvent->modifiers())));
+         }
+         return true;
+         break;
+diff -Naur ParaView/ThirdParty/QtTesting/vtkqttesting/pqAbstractItemViewEventTranslator.cxx ParaView.dev/ThirdParty/QtTesting/vtkqttesting/pqAbstractItemViewEventTranslator.cxx
+--- ParaView/ThirdParty/QtTesting/vtkqttesting/pqAbstractItemViewEventTranslator.cxx	2026-09-17 12:59:40.031504444 +0100
++++ ParaView.dev/ThirdParty/QtTesting/vtkqttesting/pqAbstractItemViewEventTranslator.cxx	2026-09-17 12:59:24.054506716 +0100
+@@ -90,8 +90,8 @@
+ 
+       QString info = QString("%1,%2,%3,%4,%5,%6")
+                        .arg(mouseEvent->button())
+-                       .arg(mouseEvent->buttons())
+-                       .arg(mouseEvent->modifiers())
++                       .arg(static_cast<int>(mouseEvent->buttons()))
++                       .arg(static_cast<int>(mouseEvent->modifiers()))
+                        .arg(relPt.x())
+                        .arg(relPt.y())
+                        .arg(idxStr);
+diff -Naur ParaView/ThirdParty/QtTesting/vtkqttesting/pqBasicWidgetEventTranslator.cxx ParaView.dev/ThirdParty/QtTesting/vtkqttesting/pqBasicWidgetEventTranslator.cxx
+--- ParaView/ThirdParty/QtTesting/vtkqttesting/pqBasicWidgetEventTranslator.cxx	2026-09-17 12:59:40.031632372 +0100
++++ ParaView.dev/ThirdParty/QtTesting/vtkqttesting/pqBasicWidgetEventTranslator.cxx	2026-09-17 12:59:24.060143830 +0100
+@@ -53,8 +53,8 @@
+ #endif
+         QString info = QString("%1,%2,%3,%4,%5")
+                          .arg(mouseEvent->button())
+-                         .arg(mouseEvent->buttons())
+-                         .arg(mouseEvent->modifiers())
++                         .arg(static_cast<int>(mouseEvent->buttons()))
++                         .arg(static_cast<int>(mouseEvent->modifiers()))
+                          .arg(pos.x())
+                          .arg(pos.y());

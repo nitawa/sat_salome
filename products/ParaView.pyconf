@@ -101,6 +101,34 @@ version_6_0_0_win :
               ]
 }
 
+# Same as version_6_0_0_win, plus the fix for Qt6's QString::arg() rejecting
+# QFlags args (Qt::MouseButtons/Qt::KeyboardModifiers) in bundled Qt widget
+# event translators, needed when built with PARAVIEW_QT_VERSION=6.
+version_6_0_0_qt6_win :
+{
+    compil_script :  'ParaView-6.0.0.bat'
+    archive_info : {archive_name : "ParaView-6.0.0-c61dcc8ee0.tar.gz"}
+    depend : [
+              'Python',
+              'hdf5',
+              'qt',
+              'boost',
+              'libxml2',
+              'freetype',
+              'cgns',
+              'Pygments',
+              'pthreads',
+              'zlib'
+             ]
+    opt_depend : ['openmpi', 'ospray','tbb', 'openturns', 'rkCommon', 'matplotlib', 'sip', 'PyQt', 'pyside', 'ONNX']
+    patches : ['paraview-6.0.0-c61dcc8ee0.p002-add_dll_directory.patch',
+               'paraview-6.0.0-c61dcc8ee0.p003-vtkModuleWrapPython.patch',
+               'paraview-6.0.0-c61dcc8ee0.p004-vtkONNXInference.patch',
+               'paraview-6.0.0-c61dcc8ee0.p005-LATA_V2.1-plugin.patch',
+               'paraview-6.0.0-c61dcc8ee0.p007-qt6_arg_qflags_fix.patch'
+              ]
+}
+
 version_6_0_0_MPI :
 {
     compil_script :  'ParaView-6.0.0.sh'
@@ -119,6 +147,31 @@ version_6_0_0_MPI :
     opt_depend : ['openmpi', 'ospray','tbb', 'openturns', 'gdal', 'netcdf', 'catalyst', 'sip', 'PyQt', 'pyside', 'ONNX']
     patches : ['paraview-6.0.0-c61dcc8ee0.p001-FindCGNS.patch',
                'paraview-6.0.0-c61dcc8ee0.p005-LATA_V2.1-plugin.patch'
+              ]
+}
+
+# Same as version_6_0_0_MPI, plus the fix for Qt6's QString::arg() rejecting
+# QFlags args (Qt::MouseButtons/Qt::KeyboardModifiers) in bundled Qt widget
+# event translators, needed when built with PARAVIEW_QT_VERSION=6.
+version_6_0_0_qt6 :
+{
+    compil_script :  'ParaView-6.0.0.sh'
+    archive_info : {archive_name : "ParaView-6.0.0-c61dcc8ee0.tar.gz"}
+    depend : [
+              'Python',
+              'hdf5',
+              'qt',
+              'boost',
+              'libxml2',
+              'freetype',
+              'matplotlib',
+              'cgns',
+              'Pygments'
+              ]
+    opt_depend : ['openmpi', 'ospray','tbb', 'openturns', 'gdal', 'netcdf', 'catalyst', 'sip', 'PyQt', 'pyside', 'ONNX']
+    patches : ['paraview-6.0.0-c61dcc8ee0.p001-FindCGNS.patch',
+               'paraview-6.0.0-c61dcc8ee0.p005-LATA_V2.1-plugin.patch',
+               'paraview-6.0.0-c61dcc8ee0.p007-qt6_arg_qflags_fix.patch'
               ]
 }
 
