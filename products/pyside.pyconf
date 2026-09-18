@@ -43,7 +43,8 @@ version_6_11_2 :
     compil_script: "pyside-6.11.sh"
     archive_info : {archive_name : "pyside-setup-6.11.2.tar.gz"}
     patches : ["pyside-6.11.2-p001-site_packages_posix_prefix.patch",
-               "pyside-6.11.2-p002-qtnetwork_ellipticcurve_ssl_conditional.patch"]
+               "pyside-6.11.2-p002-qtnetwork_ellipticcurve_ssl_conditional.patch",
+               "pyside-6.11.2-p003-shiboken_generator_include_path_fallback.patch"]
 }
 
 version_v5_15_17 :

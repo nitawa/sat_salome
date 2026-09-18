@@ -6,12 +6,12 @@ index f33201e5b..7586e48aa 100644
    if ( isPyModule )
    {
      QString pyModule = QString( "%1GUI.py" ).arg( name );
--    paths = QString( ::getenv( "PYTHONPATH" ) ).split( ":", QString::SkipEmptyParts );
+-    paths = QString( ::getenv( "PYTHONPATH" ) ).split( ":", Qt::SkipEmptyParts );
 +
 +#if defined(WIN32)
-+    paths = QString( Qtx::getenv( "PYTHONPATH" ) ).split( ";", QString::SkipEmptyParts );
++    paths = QString( Qtx::getenv( "PYTHONPATH" ) ).split( ";", Qt::SkipEmptyParts );
 +#else
-+    paths = QString( Qtx::getenv( "PYTHONPATH" ) ).split( ":", QString::SkipEmptyParts );
++    paths = QString( Qtx::getenv( "PYTHONPATH" ) ).split( ":", Qt::SkipEmptyParts );
 +#endif
  
      isFound = false;

@@ -1,0 +1,20 @@
+diff -Naur pyside-setup-6.11.2-ref/examples/utils/pyside_config.py pyside-setup-6.11.2-dev/examples/utils/pyside_config.py
+--- pyside-setup-6.11.2-ref/examples/utils/pyside_config.py	2026-09-17 13:21:59.178016746 +0100
++++ pyside-setup-6.11.2-dev/examples/utils/pyside_config.py	2026-09-17 13:21:59.164177170 +0100
+@@ -275,6 +275,16 @@
+ 
+     includes = f"{package_path}/include"
+ 
++    # Some from-source shiboken6-generator installations do not ship their
++    # own "include" directory (only the shiboken6 runtime module package
++    # does, e.g. when built/installed via CMake rather than a pip wheel).
++    # Fall back to the shiboken6 module's include path in that case so the
++    # generator can still find headers like sbkpython.h / shiboken.h.
++    if which_package == Package.SHIBOKEN_GENERATOR and not os.path.exists(includes):
++        module_path = find_shiboken_module()
++        if module_path is not None:
++            includes = f"{module_path}/include"
++
+     return includes
+ 
+ 
