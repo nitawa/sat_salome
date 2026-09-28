@@ -142,7 +142,7 @@ APPLICATION :
         pynacl : 'native'
         Pygments : 'native'
         pyparsing : 'native'
-        PyQt : 'native'
+        #PyQt : 'native'
         pyqwt : {tag : '0.12.1', base : 'no', section : 'version_0_12_1_no_pip', hpc: 'no'}
         pyreadline : 'native'
         pyside : {tag : '6.11.2', section : 'version_6_11_2'}
@@ -164,7 +164,7 @@ APPLICATION :
         scotch : {tag: '6.1.2', section: 'version_6_1_2_MPI', hpc: 'yes', base: 'no'}
         scp : 'native'
         setuptools : 'native'
-        sip : 'native'
+        #sip : 'native'
         six : 'native'
         snowballstemmer : 'native'
         Sphinx : 'native'
@@ -189,52 +189,52 @@ APPLICATION :
         #xarray: 'native'
 
         # SALOME MODULES :
-        'CONFIGURATION'
-        'SALOME'
-        'SHAPER'
+        'CONFIGURATION' : 'mbs/56365_qt6'
+        'SALOME' : 'mbs/56365_qt6'
+        'SHAPER' : 'mbs/56365_qt6'
         #'dxf_shaper_plugin'
         'SHAPERSTUDY'
         'RESTRICTED'
         'LIBBATCH' : 'V2_6_1'
-        'KERNEL'
+        'KERNEL' : 'mbs/56365_qt6'
         'MEDCOUPLING' : {tag:'master', base: 'no', section: 'default_MPI', hpc: 'yes'}
-        'GUI'
+        'GUI' : {tag:'mbs/56365_qt6',dev:'yes', debug:'yes', verbose:'yes'}
         'CommonGeomLib'
-        'GEOM'
-        'SMESH'
-        'NETGENPLUGIN' : {tag : 'ninja_migration'}
-        'BLSURFPLUGIN' : {tag : 'ninja_migration'}
-        'GHS3DPLUGIN' : {tag : 'ninja_migration'}
-        'HYBRIDPLUGIN' : {tag : 'ninja_migration'}
-        'HexoticPLUGIN' : {tag : 'ninja_migration'}
-        'GMSHPLUGIN' : {tag : 'ninja_migration'}
-        'HEXABLOCK'
-        'HEXABLOCKPLUGIN'
-        'HOMARD'
+        'GEOM' : {tag:'mbs/56365_qt6', dev:'yes', debug:'yes', verbose:'yes'}
+        'SMESH' : {tag:'mbs/56365_qt6', dev:'yes', debug:'yes', verbose:'yes'}
+        'NETGENPLUGIN' : 'mbs/56365_qt6'
+        'BLSURFPLUGIN' : 'mbs/56365_qt6'
+        'GHS3DPLUGIN' : 'mbs/56365_qt6'
+        'HYBRIDPLUGIN' : 'mbs/56365_qt6'
+        'HexoticPLUGIN' : 'mbs/56365_qt6'
+        'GMSHPLUGIN' : 'mbs/56365_qt6'
+        'HEXABLOCK' : 'mbs/56365_qt6'
+        'HEXABLOCKPLUGIN' : 'mbs/56365_qt6'
+        'HOMARD' : 'mbs/56365_qt6'
         'FIELDS'
-        'PARAVIS': {tag:'master', base: 'no', section: 'default_MPI', hpc: 'yes'}
-        'JOBMANAGER'
-        'YACS'
-        'YACSGEN'
+        'PARAVIS': {tag:'mbs/56365_qt6', base: 'no', section: 'default_MPI', hpc: 'yes'}
+        'JOBMANAGER' : 'mbs/56365_qt6'
+        'YACS' : 'mbs/56365_qt6'
+        'YACSGEN' : {tag:'mbs/56365_qt6'}
         'DOCUMENTATION'
         'SAMPLES'
         'COMPONENT'
         'PYCALCULATOR'
         'CALCULATOR'
-        'HELLO'
-        'PYHELLO'
+        'HELLO' : 'mbs/56365_qt6'
+        'PYHELLO' : 'mbs/56365_qt6'
         'EFICAS'
         'EFICAS_TOOLS'
         'PY2CPP'
         'ADAO'
         'ADAO_INTERFACE'
-        'PARAVISADDONS'
-        'OPENTURNS_SALOME'
+        'PARAVISADDONS' : 'mbs/56365_qt6'
+        'OPENTURNS_SALOME' : 'mbs/56365_qt6'
         'YDEFX'
         'pmml'
         'pybatch'
         'SALOMEBOOTSTRAP'
-        'SOLVERLAB'
+        'SOLVERLAB' : 'mbs/56365_qt6'
         'TopIIVolMesh'
         'TESTBASE'
         #'CEATESTBASE'
@@ -261,16 +261,7 @@ APPLICATION :
 __overwrite__ :
 [
     {
-        #
-        __condition__ : "APPLICATION.use_pyside == 'yes'"
-        'APPLICATION.rm_products_for_all_distributions'   : ['PyQt','sip']
-    }
-    {
-        #
-        __condition__ : "APPLICATION.use_pyside == 'no'"
-        'APPLICATION.rm_products_for_all_distributions'   : ['pyside']
-    }
-    {
+        # TO BE CHECKED
         #
         __condition__ : "VARS.dist in ['UB22.04']"
         'APPLICATION.rm_products'               : ['TTK', 'markdown_it_py', 'mdurl','nose_py3','assimulo', 'hdf5_openmpi'] # TTK causes crashes
@@ -288,6 +279,7 @@ __overwrite__ :
         'APPLICATION.products.openturns'        : {tag: '1.25.1', base: 'no', section: 'version_1_25_1_UB22_04'}
     }
     {
+        # TO BE CHECKED
         #
         __condition__ : "VARS.dist in ['UB24.04']"
         'APPLICATION.rm_products'               : ['hdf5_openmpi']
@@ -307,6 +299,7 @@ __overwrite__ :
     }
     #
     {
+        # TO BE CHECKED
         #
         __condition__ : "VARS.dist in ['UB26.04']"
         'APPLICATION.rm_products' : ['hdf5_openmpi']
@@ -345,6 +338,8 @@ __overwrite__ :
     }
     #
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['DB11']"
         'APPLICATION.rm_products'               : ['nose_py3','assimulo']
         'APPLICATION.products.cminpack'         : 'native'
@@ -361,6 +356,8 @@ __overwrite__ :
     }
     #
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['DB12']"
         'APPLICATION.rm_products'               : ['nose_py3','assimulo']
         'APPLICATION.products.cminpack'         : 'native'
@@ -382,7 +379,7 @@ __overwrite__ :
         __condition__ : "VARS.dist in ['DB13']"
         'APPLICATION.rm_products' : ['mesa', 'hdf5_openmpi']
         'APPLICATION.products.cmake'            : 'native'
-        'APPLICATION.products.cftime'           : 'native'
+        #'APPLICATION.products.cftime'           : 'native'
         'APPLICATION.products.gdal'             : 'native'
         'APPLICATION.products.hdf5'             : 'native'
         'APPLICATION.products.markdown_it_py'   : 'native'
@@ -390,20 +387,22 @@ __overwrite__ :
         'APPLICATION.products.netCDF4'          : 'native'
         'APPLICATION.products.rapidjson'        : 'native'
         'APPLICATION.products.rich'             : 'native'
-        'APPLICATION.products.assimulo'         : '3.5.2'
+        #'APPLICATION.products.assimulo'         : '3.5.2'
         'APPLICATION.products.matplotlib'       : '3.10.1'
         'APPLICATION.products.opencv'           : '3.2.0'
         'APPLICATION.products.petsc'            : '3.22.3'
         'APPLICATION.products.PyFMI'            : '2.13.1'
         'APPLICATION.products.swig'             : '4.0.2'
-        'APPLICATION.products.FMILibrary'       : {tag: '2.4.1',  base: 'no', section: 'version_2_4_1_DB13'  }
-        'APPLICATION.products.meshio'           : {tag: '5.3.5',  base: 'no', section: 'version_5_3_5_no_pip'}
-        'APPLICATION.products.omniORBpy'        : {tag: '4.2.5',  base: 'no', section: 'version_4_2_5_DB13'  }
-        'APPLICATION.products.nose_py3'         : {tag: '1.6.9',  base: 'no', section: 'version_1_6_9_no_pip'}
-        'APPLICATION.products.KERNEL'           : {tag: 'master', base: 'no', section: 'default_DB13'        }
+        'APPLICATION.products.FMILibrary'       : {tag: '2.4.1',         base: 'no', section: 'version_2_4_1_DB13'  }
+        'APPLICATION.products.meshio'           : {tag: '5.3.5',         base: 'no', section: 'version_5_3_5_no_pip'}
+        'APPLICATION.products.omniORBpy'        : {tag: '4.2.5',         base: 'no', section: 'version_4_2_5_DB13'  }
+        'APPLICATION.products.nose_py3'         : {tag: '1.6.9',         base: 'no', section: 'version_1_6_9_no_pip'}
+        'APPLICATION.products.KERNEL'           : {tag: 'mbs/56365_qt6', base: 'no', section: 'default_DB13'        }
     }
     #
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['CO8']"
         'APPLICATION.rm_products'               : ['nose_py3','assimulo', 'poetry', 'poetry_core', 'BasicIterativeStatistics', 'hdf5_openmpi'] #
         'APPLICATION.products.nlopt'            : '2.7.0'
@@ -421,6 +420,8 @@ __overwrite__ :
     }
     #
     {
+        # TO BE CHECKED
+        #
          __condition__ : "VARS.dist in ['CO9']"
         'APPLICATION.rm_products'               : ['nose_py3','assimulo', 'hdf5_openmpi'] #
         'APPLICATION.products.lapack'           : '3.8.0'
@@ -452,6 +453,8 @@ __overwrite__ :
         'APPLICATION.products.poetry_core'      : {tag: '1.9.0',   base: 'no', section: 'version_1_9_0_x86_64' }
     }
     {
+        # TO BE CHECKED
+        #
          __condition__ : "VARS.dist in ['CO10']"
         'APPLICATION.rm_products' : ['mesa', 'nose', 'sphinxcontrib_websupport', 'invoke', 'hdf5_openmpi']
         'APPLICATION.products.cmake'          : 'native'
@@ -485,6 +488,8 @@ __overwrite__ :
         'APPLICATION.products.KERNEL'         : {tag: 'master',          base: 'no', section: 'default_CO10'                       }
     }
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['FD40']"
         'APPLICATION.rm_products'               : ['mesa', 'hdf5_openmpi']
         'APPLICATION.products.markdown_it_py'   : 'native'
@@ -509,6 +514,8 @@ __overwrite__ :
         'APPLICATION.products.petsc'            : {tag: '3.20.5',          base: 'no', section: 'version_3_20_5_FD40'                }
     }
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['FD42']"
         'APPLICATION.rm_products'               : ['hdf5_openmpi']
         'APPLICATION.products.cmake'            : 'native'
@@ -542,6 +549,8 @@ __overwrite__ :
         'APPLICATION.products.URANIE'           : {tag: '4.9.0',          base: 'no', section: 'version_4_9_0_FD42'                  }
     }
     {
+        # TO BE CHECKED
+        #
         __condition__ : "VARS.dist in ['FD44']"
         'APPLICATION.rm_products'               : ['hdf5_openmpi', 'toml']
         'APPLICATION.products.gdal'             : 'native'
