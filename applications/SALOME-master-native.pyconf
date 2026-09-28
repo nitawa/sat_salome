@@ -226,7 +226,7 @@ APPLICATION :
         'EFICAS'
         'EFICAS_TOOLS'
         'PY2CPP'
-        'ADAO'
+        'ADAO' : 'mbs/56365_qt6'
         'ADAO_INTERFACE'
         'PARAVISADDONS' : 'mbs/56365_qt6'
         'OPENTURNS_SALOME' : 'mbs/56365_qt6'
