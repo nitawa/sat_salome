@@ -211,7 +211,7 @@ APPLICATION :
         'HEXABLOCK' : 'mbs/56365_qt6'
         'HEXABLOCKPLUGIN' : 'mbs/56365_qt6'
         'HOMARD' : 'mbs/56365_qt6'
-        'FIELDS'
+        'FIELDS' : 'mbs/56365_qt6'
         'PARAVIS': {tag:'mbs/56365_qt6', base: 'no', section: 'default_MPI', hpc: 'yes'}
         'JOBMANAGER' : 'mbs/56365_qt6'
         'YACS' : 'mbs/56365_qt6'
