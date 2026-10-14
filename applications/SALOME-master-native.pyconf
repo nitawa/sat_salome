@@ -230,7 +230,7 @@ APPLICATION :
         'ADAO_INTERFACE'
         'PARAVISADDONS' : 'mbs/56365_qt6'
         'OPENTURNS_SALOME' : 'mbs/56365_qt6'
-        'YDEFX'
+        'YDEFX' : 'mbs/56365_qt6'
         'pmml'
         'pybatch'
         'SALOMEBOOTSTRAP'

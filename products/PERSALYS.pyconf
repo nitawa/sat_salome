@@ -67,7 +67,7 @@ version_v19_0 :
    {
        archive_name : "persalys_v19.0.tar.gz"
    }
-   patches : ['PERSALYS-v19.0-001.patch']
+   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-003.patch']
    post_script: "add_persalys-v19.0_doc.sh"
 }
 
@@ -78,7 +78,7 @@ version_v19_0_FD44 :
    {
        archive_name : "persalys_v19.0.tar.gz"
    }
-   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-002.patch']
+   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-002.patch','PERSALYS-v19.0-003.patch']
    post_script: "add_persalys-v19.0_doc.sh"
 }
 
@@ -115,7 +115,7 @@ version_v19_0_CO7 :
               'CAS',
               'CONFIGURATION'
            ]
-   patches : ['PERSALYS-v19.0-001.patch']
+   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-003.patch']
    post_script: "add_persalys-v19.0_doc.sh"
 }
 
@@ -152,7 +152,7 @@ version_v19_0_CO8 :
               'CAS',
               'CONFIGURATION'
            ]
-   patches : ['PERSALYS-v19.0-001.patch']
+   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-003.patch']
    post_script: "add_persalys-v19.0_doc.sh"
 }
 
@@ -189,7 +189,7 @@ version_v19_0_CO9 :
               'CAS',
               'CONFIGURATION'
            ]
-   patches : ['PERSALYS-v19.0-001.patch']
+   patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-003.patch']
    post_script: "add_persalys-v19.0_doc.sh"
 }
 
@@ -222,7 +222,7 @@ version_v19_0_win :
               'openblas',
               'pthreads'
            ]
-     patches : ['PERSALYS-v19.0-001.patch']
+     patches : ['PERSALYS-v19.0-001.patch','PERSALYS-v19.0-003.patch']
 }
 version_v18_0 :
 {
