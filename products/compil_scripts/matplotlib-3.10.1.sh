@@ -38,7 +38,7 @@ export QT_API=pyqt5
 
 # create a python virtual env
 echo "INFO: $PYTHONBIN -m venv $BUILD_DIR/${PRODUCT_NAME}_venv --system-site-packages"
-${PYTHONBIN} -m venv "$BUILD_DIR/${PRODUCT_NAME}_venv" --system-site-packages
+${PYTHONBIN} -m venv "$BUILD_DIR/${PRODUCT_NAME}_venv" #--system-site-packages
 if [ $? -ne 0 ]; then
     echo "ERROR: fail to create a venv"
     exit 1
@@ -56,7 +56,8 @@ PYTHONBIN=$(which python)
 
 #FIXME
 echo "INFO: python3 -m pip install meson_python ninja setuptools-scm pybind11 cppy flit-core"
-${PYTHONBIN} -m pip install meson_python ninja setuptools-scm pybind11 cppy flit-core
+# ${PYTHONBIN} -m pip install meson_python ninja setuptools-scm pybind11 cppy flit-core
+${PYTHONBIN} -m pip install setuptools-scm  cppy flit-core
 if [ $? -ne 0 ]; then
     echo "ERROR: fail to create a venv"
     exit 3

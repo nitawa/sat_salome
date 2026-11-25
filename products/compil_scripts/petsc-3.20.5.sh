@@ -71,14 +71,17 @@ fi
 
 CONFIGURE_FLAGS+=" --with-cuda=0" #
 
-if [ -n ${SAT_DEBUG} ]; then
+if [[ "${SAT_DEBUG:-0}" == "1" ]]; then
    CONFIGURE_FLAGS+=" --with-debugging=1"
 else
    CONFIGURE_FLAGS+=" --with-debugging=0"
 fi
 
-CONFIGURE_FLAGS+=" --with-petsc4py=yes"
-CONFIGURE_FLAGS+=" --download-slepc-configure-arguments=--with-slepc4py=yes"
+# CONFIGURE_FLAGS+=" --with-petsc4py=yes"
+# CONFIGURE_FLAGS+=" --download-slepc-configure-arguments=--with-slepc4py=yes"
+
+CONFIGURE_FLAGS+=" --with-petsc4py=1"
+CONFIGURE_FLAGS+=" --with-slepc4py=1"
 
 if [ -f "${NATIVE_PATH}/libmetis.so" ] && [ "${SAT_metis_IS_NATIVE}" == "1" ]; then
   CONFIGURE_FLAGS+=" --with-metis=1"
@@ -89,7 +92,7 @@ else
 fi
 
 echo
-if [ -n "${SAT_HPC}" ]; then
+if [[ "${SAT_HPC:-0}" == "1" ]]; then
   CONFIUGRE_FLAGS+=" --with-med-dir=${MEDFILE_ROOT_DIR}"
 
   if [ -f "${NATIVE_PATH}/libHYPRE_core.so" ]; then
@@ -105,7 +108,7 @@ if [ -n "${SAT_HPC}" ]; then
   if [ -f "${NATIVE_PATH}/libptscotch.so" ] && [ "${SAT_ptscotch_IS_NATIVE}" == "1" ]; then
       CONFIGURE_FLAGS+=" --with-ptscotch=1"
   elif [ -n "${PTSCOTCH_ROOT_DIR}" ] && [ "${SAT_ptscotch_IS_NATIVE}" != "1" ]; then
-      CONFIGURE_FLAGS+=" --with-ptscoth=${PTSCOTCH_ROOT_DIR}"
+      CONFIGURE_FLAGS+=" --with-ptscotch-dir=${PTSCOTCH_ROOT_DIR}"
   else
       CONFIGURE_FLAGS+=" --download-ptscotch=ext/scotch_7.0.3.tar.gz"
   fi
@@ -117,7 +120,7 @@ if [ -n "${SAT_HPC}" ]; then
   fi
 
   CONFIGURE_FLAGS+=" --with-mpi-dir=${MPI_ROOT_DIR}"
-  if [ "$SAT_openmpi_IS_NATIVE" == "1" ] && [[ "DB UB" =~ "$DIST_NAME" ]]; then
+  if [[ "${SAT_openmpi_IS_NATIVE}" == "1" ]] && [[ "${DIST_NAME}" == "DB" || "${DIST_NAME}" == "UB" ]]; then
     CONFIGURE_FLAGS+=" --with-cc=${MPI_C_COMPILER}"
     CONFIGURE_FLAGS+=" --with-cxx=${MPI_CXX_COMPILER}"
     CONFIGURE_FLAGS+=" --with-fc=${MPI_FC_COMPILER}"

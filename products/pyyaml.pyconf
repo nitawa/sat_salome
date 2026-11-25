@@ -37,6 +37,16 @@ default_win:
     }
 }
 
+version_6_0_3_CO8:
+{
+    archive_info : {archive_prefix : "pyyaml"}
+    properties:
+    {
+      incremental : "yes"
+      pip : "yes"
+    }
+}
+
 version_6_0_x86_64:
 {
     compil_script: "pyyaml-6.0.sh"

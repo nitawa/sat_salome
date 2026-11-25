@@ -38,6 +38,17 @@ default_win :
     opt_depend : ['lapack', 'openblas']
 }
 
+version_2_2_6_CO8:
+{
+    depend : [ 'Python', 'setuptools', 'wheel', 'Cython', 'openblas' ]
+    properties:
+    {
+      incremental : "yes"
+      pip : "no"
+    }
+    compil_script : "numpy-2.2.6.sh"
+}
+
 version_1_22_2:
 {
     properties:

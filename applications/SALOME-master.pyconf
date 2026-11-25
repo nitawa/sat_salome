@@ -38,6 +38,7 @@ APPLICATION :
     {
         # PREREQUISITES :
         alabaster : '0.7.6'
+        assimulo  : '3.5.2'
         Babel : '2.14.0'
         BasicIterativeStatistics :  'v0.1.0'
         bcrypt : '5.0.0'
@@ -71,6 +72,7 @@ APPLICATION :
         embree : '3.13.1'
         FMILibrary : '2.0.3'
         fftw : '3.3.10'
+        formulaic : '1.2.2'
         fonttools : '4.48.1'
         freeimage : '3.16.0'
         freetype : '2.9.1'
@@ -92,12 +94,14 @@ APPLICATION :
         imagesize : '1.4.1'
         importlib_metadata : '7.0.1'
         importlib_resources: '6.1.1'
+        interface_meta: '2.0.1'
         invoke : '2.2.1'
         ispc : '1.16.1'
         Jinja2 : '3.1.3'
         joblib : '1.2.0'
         jsoncpp : '1.9.6'
         kiwisolver : '1.3.1'
+        lapack : '3.8.0'
         libxml2 : '2.9.12'
         llvm : '8.0.1-clang'
         markupsafe : '2.1.5'
@@ -114,6 +118,7 @@ APPLICATION :
         meson_python: '0.14.0'
         mpi4py : {tag: '3.1.0',  base: 'no', section : 'version_3_1_0_no_pip'}
         metis  : '5.1.0'
+        narwhals : '2.28.0'
         netgen : '5.3.1_with_CAS_7.8'
         netcdf : '4.9.2'
         netCDF4 : '1.6.5'
@@ -210,6 +215,7 @@ APPLICATION :
         zipp : '3.17.0'
         URANIE : '4.8.0'
         wheel : '0.36.2'
+        wrapt : '2.5.2'
         #xarray: '2023.12.0'
 
         # SALOME MODULES :
@@ -317,27 +323,52 @@ __overwrite__ :
     {
         __condition__ : "VARS.dist in ['CO8']"
         'APPLICATION.rm_products'         : ['gcc', 'gmp', 'mpc', 'mpfr', 'cork', 'mcut'] # mcut requires c++20
-        'APPLICATION.products.boost'      : '1.75.0'
+        'APPLICATION.products.beniget'    : '0.5.0'
+        'APPLICATION.products.boost'      : {tag: '1.92.0', base: 'no', section: 'version_1_92_0_CO8'         }
+        'APPLICATION.products.C3PO'       : 'v2.4.2'
+        'APPLICATION.products.cftime'     : '1.6.5'
+        'APPLICATION.products.contourpy'  : '1.4.0'
+        'APPLICATION.products.Cython'     : '3.0.12'
+        'APPLICATION.products.cgal'       : 'v6.0.1'
         'APPLICATION.products.dateutil'   : '2.8.1'
-        'APPLICATION.products.pandas'     : '1.4.0'
-        'APPLICATION.products.Python'     : '3.10.16'
+        'APPLICATION.products.gast'       : '0.7.0'
+        'APPLICATION.products.h5py'       : '3.13.0'
+        # 'APPLICATION.products.joblib'     : '1.4.0'
+        'APPLICATION.products.pandas'     : '3.0.0'
+        'APPLICATION.products.Python'     : '3.12.16'
         'APPLICATION.products.pytz'       : '2021.1'
         'APPLICATION.products.cminpack'   : {tag: '1.3.10', base: 'no', section: 'version_1_3_10_CO8'         }
-        'APPLICATION.products.FMILibrary' : {tag: '2.0.3',  base: 'no', section: 'version_2_0_3_CO8'          }
-        'APPLICATION.products.PyFMI'      : {tag: '2.6',    base: 'no', section: 'version_2_6_CO8'            }
+        'APPLICATION.products.FMILibrary' : {tag: '3.0.4',  base: 'no', section: 'version_3_0_4_CO8'          }
+        'APPLICATION.products.PyFMI'      : {tag: '2.18.0', base: 'no', section: 'version_2_18_0_CO8'         }
+        'APPLICATION.products.pythran'    : '0.19.0'
         'APPLICATION.products.gdal'       : {tag: '3.7.1',  base: 'no', section: 'version_3_7_1_CO8'          }
         'APPLICATION.products.gmsh'       : {tag: '4.14.1', base: 'no', section: 'version_4_14_1_CO8'         }
         'APPLICATION.products.libigl'     : {tag: 'v2.5.0', base: 'no', section: 'version_v2_5_0_CO8'         }
         'APPLICATION.products.netcdf'     : {tag: '4.9.2',  base: 'no', section: 'version_4_9_2_CO8'          }
-        'APPLICATION.products.numpy'      : {tag: '1.22.2', base: 'no', section: 'version_1_22_2_CO8'         }
+        'APPLICATION.products.numpy'      : {tag: '2.2.6',  base: 'no', section: 'version_2_2_6_CO8'          }
+        'APPLICATION.products.matplotlib' : {tag: '3.10.1', base: 'no', section: 'version_3_10_1_CO8'         }
+        'APPLICATION.products.mpi4py'     : '4.1.0'
+        'APPLICATION.products.omniORBpy'  : {tag: '4.2.5',  base: 'no', section: 'version_4_2_5_CO8'          }
+        'APPLICATION.products.opencv'     : '3.2.0'
         'APPLICATION.products.openturns'  : {tag: '1.25.1', base: 'no', section: 'version_1_25_1_CO8'         }
         'APPLICATION.products.petsc'      : {tag: '3.20.5', base: 'no', section: 'version_3_20_5_CO8'         }
-        'APPLICATION.products.pyyaml'     : {tag: '6.0',    base: 'no', section: 'version_6_0_CO8'            }
+        'APPLICATION.products.pyyaml'     : {tag: '6.0.3',  base: 'no', section: 'version_6_0_3_CO8'          }
+        'APPLICATION.products.PyQt'       : {tag: '5.15.3', base: 'no', section: 'version_5_15_3_CO8'         }
+        'APPLICATION.products.sip'        : {tag: '5.5.0',  base: 'no', section: 'version_5_5_0_CO8'          }
+        'APPLICATION.products.scikit_learn':'1.6.1'
+        'APPLICATION.products.scipy'      : {tag: '1.15.3', base: 'no', section: 'version_1_15_3_CO8'         }
+        'APPLICATION.products.SMESH'      : {tag: 'master', base: 'no', section: 'version_V9_16_0_CO8'        }
+        'APPLICATION.products.six'        : '1.17.0'
+        'APPLICATION.products.setuptools' : '75.8.2'
+        'APPLICATION.products.statsmodels': '0.15.0'
         'APPLICATION.products.TTK'        : {tag: '1.3.0',  base: 'no', section: 'version_1_3_0_CO8'          }
         'APPLICATION.products.zeromq'     : {tag: '4.3.1',  base: 'no', section: 'version_4_3_1_CO8'          }
+        'APPLICATION.products.patsy'      : '0.5.6'
         'APPLICATION.products.PERSALYS'   : {tag: 'v19.0',  base: 'no', section: 'version_v19_0_CO8'          }
-        'APPLICATION.products.pyside'   : {tag: 'v5.15.17', base: 'no', section: 'version_v5_15_17_CO8'}
+        'APPLICATION.products.pybind11'   : '2.13.2'
+        'APPLICATION.products.pyside'     : {tag: 'v5.15.17', base: 'no', section: 'version_v5_15_17_CO8'}
         'APPLICATION.products.URANIE'     : {tag: '4.8.0',  base: 'no', section: 'version_4_8_0_CO8'          }
+        'APPLICATION.products.urllib3'    : '2.6.3'
         'APPLICATION.products.MEDCOUPLING': {tag: 'master', base: 'no', section: 'default_MPI_CO8', hpc: 'yes'}
     }
     #

@@ -43,8 +43,8 @@ version_3_1_0_no_pip :
 {
     compil_script : "mpi4py-3.1.0.sh"
     patches: ["mpi4py_3_1_0_setup_py.patch"]
-    depend : ["Python", "setuptools", "packaging", "openmpi"]
-    opt_depend : ["wheel"]
+    depend : ["Python", "setuptools", "packaging", "openmpi", "wheel"]
+    opt_depend : []
     properties:
     {
       incremental : "yes"

@@ -168,3 +168,9 @@ version_3_10_16 :
  compil_script : "Python-3.10.sh"
  patches : []
 }
+
+version_3_12_16 :
+{
+ compil_script : "Python-3.12.sh"
+ patches : []
+}

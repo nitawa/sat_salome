@@ -4,6 +4,9 @@ echo "##########################################################################
 echo "opencv" $VERSION
 echo "##########################################################################"
 
+NUMPY_VERSION=$($PYTHONBIN -c "import numpy; print(numpy.__version__)")
+echo $NUMPY_VERSION
+
 function version_ge() { test "$(echo "$@" | tr " " "\n" | sort -rV | head -n 1)" == "$1"; }
 CMAKE_OPTIONS=""
 CMAKE_OPTIONS+=" -DCMAKE_INSTALL_PREFIX:STRING=${PRODUCT_INSTALL}"
@@ -14,7 +17,9 @@ if version_ge $VERSION "3."; then
     CMAKE_OPTIONS+=" -DBUILD_NEW_PYTHON_SUPPORT=ON"
     CMAKE_OPTIONS+=" -DBUILD_EXAMPLES:BOOL=ON"
     CMAKE_OPTIONS+=" -DPYTHON3_EXECUTABLE=${PYTHONBIN}"
-    CMAKE_OPTIONS+=" -DPYTHON3_NUMPY_INCLUDE_DIRS=${NUMPY_INCLUDE_DIR};${NUMPY_INCLUDE_DIR2}"
+    if [[ ${NUMPY_VERSION:0:1} -lt 2 ]]; then
+        CMAKE_OPTIONS+=" -DPYTHON3_NUMPY_INCLUDE_DIRS=${NUMPY_INCLUDE_DIR};${NUMPY_INCLUDE_DIR2}"
+    fi
     CMAKE_OPTIONS+=" -DWITH_IPP:BOOL=OFF"
     CMAKE_OPTIONS+=" -DBUILD_opencv_java:BOOL=OFF"
     CMAKE_OPTIONS+=" -DPYTHON_INCLUDE_DIR=${PYTHON_ROOT_DIR}/include/python${PYTHON_VERSION}"

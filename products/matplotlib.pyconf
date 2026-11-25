@@ -43,6 +43,20 @@ default_win :
    }
 }
 
+version_3_10_1_CO8 :
+{
+   compil_script : 'matplotlib-3.10.1' + $VARS.scriptExtension
+   archive_info : {archive_name : "matplotlib-3.10.1.tar.gz"}
+   depend : ['Python', 'numpy', 'freetype', 'six', 'pytz', 'pyparsing', 'dateutil', 'setuptools', 'cycler', 'contourpy', 'six', 'meson_python', 'pybind11']
+   opt_depend : ['kiwisolver', 'packaging', 'Pillow', 'pyside', 'PyQt']
+   properties:
+    {
+      incremental : "yes"
+      pip : "no"
+    }
+   
+}
+
 version_3_10_1 :
 {
    compil_script : 'matplotlib-3.10.1' + $VARS.scriptExtension
