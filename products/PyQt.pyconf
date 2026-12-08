@@ -51,6 +51,12 @@ version_5_15_3_CO8 :
     patches : ['PyQt-5.15.3_sip5_py313.patch', 'pyqt-5.15.3-qpycore-init-pyqtparaview.patch'] # see bos #49171
 }
 
+version_5_15_3_CO9 :
+{
+    compil_script :  "PyQt-5.15" + $VARS.scriptExtension
+    patches : ['PyQt-5.15.3_sip5_py313.patch', 'pyqt-5.15.3-qpycore-init-pyqtparaview.patch'] # see bos #49171
+}
+
 version_5_15_3_FD44 :
 {
     compil_script :  "PyQt-5.15" + $VARS.scriptExtension

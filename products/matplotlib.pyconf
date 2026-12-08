@@ -43,6 +43,19 @@ default_win :
    }
 }
 
+version_3_10_1 :
+{
+   compil_script : 'matplotlib-3.10.1' + $VARS.scriptExtension
+   archive_info : {archive_name : "matplotlib-" + $APPLICATION.products.matplotlib + ".tar.gz"}
+   depend : ['Python', 'numpy', 'freetype', 'six', 'pytz', 'pyparsing', 'dateutil', 'setuptools', 'cycler']
+   opt_depend : ['kiwisolver', 'packaging', 'Pillow', 'pyside', 'PyQt']
+   properties:
+   {
+     incremental : "yes"
+     single_install_dir : "yes"
+   }
+}
+
 version_3_10_1_CO8 :
 {
    compil_script : 'matplotlib-3.10.1' + $VARS.scriptExtension
@@ -57,17 +70,18 @@ version_3_10_1_CO8 :
    
 }
 
-version_3_10_1 :
+version_3_10_1_CO9 :
 {
    compil_script : 'matplotlib-3.10.1' + $VARS.scriptExtension
-   archive_info : {archive_name : "matplotlib-" + $APPLICATION.products.matplotlib + ".tar.gz"}
-   depend : ['Python', 'numpy', 'freetype', 'six', 'pytz', 'pyparsing', 'dateutil', 'setuptools', 'cycler']
+   archive_info : {archive_name : "matplotlib-3.10.1.tar.gz"}
+   depend : ['Python', 'numpy', 'freetype', 'six', 'pytz', 'pyparsing', 'dateutil', 'setuptools', 'cycler', 'contourpy', 'six', 'meson_python', 'pybind11']
    opt_depend : ['kiwisolver', 'packaging', 'Pillow', 'pyside', 'PyQt']
    properties:
-   {
-     incremental : "yes"
-     single_install_dir : "yes"
-   }
+    {
+      incremental : "yes"
+      pip : "no"
+    }
+   
 }
 
 version_3_3_4 :

@@ -85,7 +85,7 @@ fix_lib_path
 
 PYQT5_SIP_VERSION=
 case $LINUX_DISTRIBUTION in
-    CO8)
+    CO8|CO9)
         PYQT5_SIP_VERSION=12.17.0
         ;;
     CO10)

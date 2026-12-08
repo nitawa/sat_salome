@@ -38,6 +38,11 @@ version_3_0_4_CO8 :
     depend : ['Python', 'openblas', 'hdf5', 'tbb', 'nlopt', 'libxml2', 'eigen', 'matplotlib']
 }
 
+version_3_0_4_CO9 :
+{
+    depend : ['Python', 'openblas', 'hdf5', 'tbb', 'nlopt', 'libxml2', 'eigen', 'matplotlib']
+}
+
 version_2_4_1 :
 {
     build_source : "script"

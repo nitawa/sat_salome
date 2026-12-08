@@ -51,6 +51,17 @@ version_2_18_0_CO8 :
   }
 }
 
+version_2_18_0_CO9 :
+{
+  compil_script : "PyFMI-2.18.0.sh"
+  depend : ["Python", "setuptools", "Cython", "FMILibrary", "matplotlib", "assimulo", "wheel"]
+  properties:
+  {
+    incremental : "yes"
+    pip : "no"
+  }
+}
+
 version_2_13_1 :
 {
   compil_script : "PyFMI-2.13.1.sh"

@@ -24,6 +24,10 @@ if [ $LINUX_DISTRIBUTION == "CO8" ]; then
     CMAKE_OPTIONS+=" -DWITH_DOCS:BOOL=OFF"
 fi
 
+if [ $LINUX_DISTRIBUTION == "CO9" ]; then
+    CMAKE_OPTIONS+=" -DWITH_DOCS:BOOL=OFF"
+fi
+
 echo
 echo "*** cmake" $CMAKE_OPTIONS
 cd  $BUILD_DIR
